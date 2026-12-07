@@ -1,92 +1,48 @@
 
-// CONTACT FORM
+(() => {
+    console.log("Contact Form JavaScript Loaded!");
 
-console.log("Contact Form JavaScript Loaded!");
+    const API_BASE_URL = "https://bereket-portfolio-api-ur4x.onrender.com";
+    const contactForm = document.getElementById("contactForm");
 
-const contactForm = document.getElementById("contactForm");
+    if (!contactForm) return;
 
-contactForm.addEventListener("submit", async function(event) {
-    event.preventDefault();
+    contactForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
 
-    const formData = {
-        name: contactForm.querySelector('[name="name"]').value,
-        email: contactForm.querySelector('[name="email"]').value,
-        subject: contactForm.querySelector('[name="subject"]').value,
-        message: contactForm.querySelector('[name="message"]').value
-    };
+        const formData = {
+            name: contactForm.querySelector('[name="name"]').value.trim(),
+            email: contactForm.querySelector('[name="email"]').value.trim(),
+            subject: contactForm.querySelector('[name="subject"]').value.trim(),
+            message: contactForm.querySelector('[name="message"]').value.trim()
+        };
 
-    try {
-        const response = await fetch("http://localhost:5000/api/contact", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(formData)
-        });
-
-        const result = await response.json();
-
-        if (result.success) {
-            alert("Thank you! Your message was sent successfully.");
-            contactForm.reset();
-        } else {
-            alert("Failed: " + result.message);
+        if (!formData.name || !formData.email || !formData.message) {
+            alert("Please fill in your name, email, and message.");
+            return;
         }
 
-    } catch (error) {
-        console.error("Error:", error);
-        alert("Cannot connect to server. Please try again.");
-    }
-});
+        try {
+            const response = await fetch(`${API_BASE_URL}/api/contact`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(formData)
+            });
 
-// MOBILE HAMBURGER MENU
+            const result = await response.json();
 
-const menuToggle = document.getElementById("menu-toggle");
-const navLinks = document.getElementById("nav-links");
+            if (response.ok && result.success) {
+                alert("Thank you! Your message was sent successfully.");
+                contactForm.reset();
+            } else {
+                alert("Failed: " + (result.message || "Unable to send message."));
+            }
 
-menuToggle.addEventListener("click", function() {
-    navLinks.classList.toggle("active");
-
-    if (navLinks.classList.contains("active")) {
-        menuToggle.innerHTML = "✕";
-    } else {
-        menuToggle.innerHTML = "☰";
-    }
-});
-
-// CLOSE MENU AFTER CLICKING A LINK
-
-document.querySelectorAll(".nav-links a").forEach(function(link) {
-    link.addEventListener("click", function() {
-        navLinks.classList.remove("active");
-        menuToggle.innerHTML = "☰";
-    });
-});
-
-// PROFESSIONAL SCROLL ANIMATIONS
-
-const animatedSections = document.querySelectorAll(
-    ".about-section, .skills-section, .projects-section, .services-section, .contact-section"
-);
-
-animatedSections.forEach((section) => {
-    section.style.opacity = "0";
-    section.style.transform = "translateY(35px)";
-    section.style.transition = "opacity 0.8s ease, transform 0.8s ease";
-});
-
-const animationObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-            entry.target.style.opacity = "1";
-            entry.target.style.transform = "translateY(0)";
-            animationObserver.unobserve(entry.target);
+        } catch (error) {
+            console.error("Contact Form Error:", error);
+            alert("Cannot connect to server. Please try again.");
         }
     });
-}, {
-    threshold: 0.15
-});
-
-animatedSections.forEach((section) => {
-    animationObserver.observe(section);
-});
+})();

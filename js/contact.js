@@ -1,4 +1,6 @@
 
+console.log("Contact Form JavaScript Loaded!");
+
 const contactForm = document.getElementById("contactForm");
 
 if (contactForm) {
@@ -12,7 +14,6 @@ if (contactForm) {
             message: contactForm.querySelector('[name="message"]').value.trim()
         };
 
-        // Validate required fields
         if (!formData.name || !formData.email || !formData.message) {
             alert("Please fill in your name, email, and message.");
             return;
@@ -20,7 +21,7 @@ if (contactForm) {
 
         try {
             const response = await fetch(
-                "https://bereket-portfolio-api-ur4x.onrender.com/api/contact",
+                "https://bereket-portfolio-api.onrender.com/api/contact",
                 {
                     method: "POST",
                     headers: {
