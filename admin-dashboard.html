@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Bereket Yaregal</title>
+    <link rel="stylesheet" href="./css/admin-dashboard.css">
+</head>
+<body>
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+            <h2 class="logo">BY<span>.</span></h2>
+
+            <nav>
+                <a href="#" class="active">Dashboard</a>
+                <a href="#messages">Messages</a>
+                <a href="index.html">My Portfolio</a>
+            </nav>
+
+            <button id="logoutBtn" class="logout-btn">
+                Logout
+            </button>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard Overview</h1>
+                    <p>Welcome back, Administrator!</p>
+                </div>
+                <div class="admin-profile">
+                    <span>BY</span>
+                    <strong>Admin</strong>
+                </div>
+            </header>
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Messages</p>
+                    <h2 id="totalMessages">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>New Messages</p>
+                    <h2 id="newMessages">0</h2>
+                </div>
+
+            </section>
+
+            <section class="messages-section" id="messages">
+                <div class="section-header">
+                    <div>
+                        <h2>Contact Messages</h2>
+                        <p>Manage your portfolio messages</p>
+                    </div>
+                </div>
+                <div class="search-box">
+    <input
+        type="text"
+        id="searchMessages"
+        placeholder="Search by name or email..."
+    >
+</div>
+
+                <div id="messagesList">
+                    Loading messages...
+                </div>
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="js/admin.js"></script>
+
+</body>
+</html>
