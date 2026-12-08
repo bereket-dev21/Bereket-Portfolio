@@ -38,7 +38,17 @@ function verifyAdminToken(req, res, next) {
         });
     }
 }
-app.use(cors());
+const corsOptions = {
+    origin: [
+        "http://127.0.0.1:5501",
+        "http://localhost:5501"
+    ],
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+    optionsSuccessStatus: 204
+};
+
+app.use(cors(corsOptions));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
