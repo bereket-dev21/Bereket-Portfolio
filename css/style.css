@@ -729,3 +729,163 @@ section {
     font-size: 13px;
     padding: 10px 18px;
 }
+
+/* 3D PROFILE PHOTO */
+.hero-image {
+    perspective: 1200px;
+}
+
+.profile-photo {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.15s ease-out;
+    will-change: transform;
+    border-radius: 28px;
+    box-shadow:
+        0 25px 50px rgba(0, 0, 0, 0.4),
+        0 0 25px rgba(212, 175, 55, 0.2);
+}
+
+.profile-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+    transform: translateZ(25px);
+    backface-visibility: hidden;
+}
+
+/* FIX: Allow JavaScript to control 3D movement */
+.profile-photo {
+    animation: none !important;
+    transform-style: preserve-3d;
+    transition: transform 0.2s ease-out;
+}
+/* CIRCULAR PROFILE PHOTO */
+.profile-photo {
+    position: relative;
+    width: min(100%, 360px);
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    transition: transform 0.2s ease-out;
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.45),
+        0 0 25px rgba(212, 175, 55, 0.3);
+}
+
+.profile-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    transform: translateZ(25px);
+}
+
+/* ===== PREMIUM LUXURY PROFILE PHOTO ===== */
+
+.profile-photo {
+    border: 3px solid #D4AF37;
+    border-radius: 50%;
+    overflow: hidden;
+
+    box-shadow:
+        0 0 12px rgba(212, 175, 55, 0.45),
+        0 0 30px rgba(212, 175, 55, 0.25),
+        0 20px 55px rgba(0, 0, 0, 0.6);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.35s ease;
+}
+
+/* GOLD LIGHT REFLECTION */
+.profile-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    pointer-events: none;
+
+    background: radial-gradient(
+        circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(255, 235, 160, 0.35),
+        transparent 48%
+    );
+
+    mix-blend-mode: screen;
+}
+
+/* PREMIUM HOVER GLOW */
+.profile-photo:hover {
+    box-shadow:
+        0 0 18px rgba(212, 175, 55, 0.7),
+        0 0 45px rgba(212, 175, 55, 0.4),
+        0 25px 65px rgba(0, 0, 0, 0.65);
+}
+
+/* ===== PREMIUM FLOATING MOTION ===== */
+
+.hero-image {
+    perspective: 1200px;
+}
+
+.profile-photo {
+    will-change: transform;
+    animation: premiumFloat 5s ease-in-out infinite;
+}
+
+@keyframes premiumFloat {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -12px;
+    }
+}
+
+/* MOBILE ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+    .profile-photo {
+        animation: none;
+    }
+
+    .profile-photo::before {
+        animation: none;
+    }
+}
+/* FIX 3D MOUSE MOTION */
+.profile-photo {
+    animation: none !important;
+    transition: transform 0.25s ease-out;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.profile-photo img {
+    pointer-events: none;
+}
+
+/* ===== PREMIUM GOLD LIGHT REFLECTION ===== */
+
+.profile-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    pointer-events: none;
+
+    background: radial-gradient(
+        circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(255, 235, 160, 0.4),
+        rgba(212, 175, 55, 0.12) 25%,
+        transparent 55%
+    );
+
+    mix-blend-mode: screen;
+    z-index: 4;
+}
