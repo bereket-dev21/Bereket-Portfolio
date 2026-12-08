@@ -38,10 +38,12 @@ function verifyAdminToken(req, res, next) {
         });
     }
 }
+
 const corsOptions = {
     origin: [
         "http://127.0.0.1:5501",
-        "http://localhost:5501"
+        "http://localhost:5501",
+        "https://bereket-dev21.github.io"
     ],
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
