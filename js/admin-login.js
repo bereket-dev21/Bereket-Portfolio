@@ -1,45 +1,54 @@
-const adminLoginForm = document.getElementById("adminLoginForm");
-const loginMessage = document.getElementById("loginMessage");
 
-adminLoginForm.addEventListener("submit", async function(event) {
-    event.preventDefault();
+(() => {
+    const API_BASE_URL = "https://bereket-portfolio-api-ur4x.onrender.com";
 
-    const username = document.getElementById("username").value.trim();
-    const password = document.getElementById("password").value;
+    const adminLoginForm = document.getElementById("adminLoginForm");
+    const loginMessage = document.getElementById("loginMessage");
 
-    loginMessage.textContent = "Logging in...";
-    loginMessage.style.color = "#D4AF37";
+    if (!adminLoginForm || !loginMessage) {
+        console.error("Admin login form or message element not found.");
+        return;
+    }
 
-    try {
-        const response = await fetch("http://localhost:5000/api/admin/login", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                username: username,
-                password: password
-            })
-        });
+    adminLoginForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
 
-        const result = await response.json();
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value;
 
-        if (result.success) {
-            sessionStorage.setItem("adminToken", result.token);
+        loginMessage.textContent = "Logging in...";
+        loginMessage.style.color = "#D4AF37";
 
-            loginMessage.textContent = "Login successful!";
-            loginMessage.style.color = "lightgreen";
+        try {
+            const response = await fetch(
+                `${API_BASE_URL}/api/admin/login`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ username, password })
+                }
+            );
 
-            window.location.href = "admin-dashboard.html";
-        } else {
-            loginMessage.textContent = result.message;
+            const result = await response.json();
+
+            if (response.ok && result.success && result.token) {
+                sessionStorage.setItem("adminToken", result.token);
+                loginMessage.textContent = "Login successful!";
+                loginMessage.style.color = "lightgreen";
+
+                window.location.href = "admin-dashboard.html";
+            } else {
+                loginMessage.textContent =
+                    result.message || "Invalid username or password.";
+                loginMessage.style.color = "red";
+            }
+
+        } catch (error) {
+            console.error("Admin Login Error:", error);
+            loginMessage.textContent = "Cannot connect to server.";
             loginMessage.style.color = "red";
         }
-
-    } catch (error) {
-        console.error("Admin Login Error:", error);
-
-        loginMessage.textContent = "Cannot connect to server.";
-        loginMessage.style.color = "red";
-    }
-});
+    });
+})();

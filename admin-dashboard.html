@@ -1,17 +1,24 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Admin Dashboard | Bereket Yaregal</title>
-    <link rel="stylesheet" href="./css/admin-dashboard.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/admin-dashboard.css">
 </head>
+
 <body>
 
     <div class="dashboard-layout">
 
+        <!-- SIDEBAR -->
         <aside class="sidebar">
+
             <h2 class="logo">BY<span>.</span></h2>
 
             <nav>
@@ -23,21 +30,28 @@
             <button id="logoutBtn" class="logout-btn">
                 Logout
             </button>
+
         </aside>
 
+        <!-- MAIN CONTENT -->
         <main class="main-content">
 
+            <!-- HEADER -->
             <header class="topbar">
+
                 <div>
                     <h1>Dashboard Overview</h1>
                     <p>Welcome back, Administrator!</p>
                 </div>
+
                 <div class="admin-profile">
                     <span>BY</span>
                     <strong>Admin</strong>
                 </div>
+
             </header>
 
+            <!-- STATISTICS -->
             <section class="stats-grid">
 
                 <div class="stat-card">
@@ -52,30 +66,37 @@
 
             </section>
 
+            <!-- CONTACT MESSAGES -->
             <section class="messages-section" id="messages">
+
                 <div class="section-header">
                     <div>
                         <h2>Contact Messages</h2>
                         <p>Manage your portfolio messages</p>
                     </div>
                 </div>
-                <div class="search-box">
-    <input
-        type="text"
-        id="searchMessages"
-        placeholder="Search by name or email..."
-    >
-</div>
 
+                <!-- SEARCH -->
+                <div class="search-box">
+                    <input
+                        type="text"
+                        id="searchMessages"
+                        placeholder="Search by name or email..."
+                    >
+                </div>
+
+                <!-- MESSAGES LIST -->
                 <div id="messagesList">
                     Loading messages...
                 </div>
+
             </section>
 
         </main>
 
     </div>
 
+    <!-- JAVASCRIPT -->
     <script src="js/admin.js"></script>
 
 </body>

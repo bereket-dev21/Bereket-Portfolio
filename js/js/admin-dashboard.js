@@ -16,7 +16,7 @@ logoutBtn.addEventListener("click", function () {
 
 async function loadMessages() {
     try {
-        const response = await fetch("http://localhost:5000/api/contact", {
+        const response = await fetch("https://bereket-portfolio-api-ur4x.onrender.com/api/contact", {
             method: "GET",
             headers: {
                 "Authorization": `Bearer ${token}`
@@ -88,7 +88,7 @@ async function deleteMessage(id) {
     }
 
     try {
-        const response = await fetch(`http://localhost:5000/api/contact/${id}`, {
+       const response = await fetch(`https://bereket-portfolio-api-ur4x.onrender.com/api/contact/${id}`, {
             method: "DELETE",
             headers: {
                 "Authorization": `Bearer ${token}`
